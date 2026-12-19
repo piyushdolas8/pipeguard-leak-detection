@@ -42,12 +42,12 @@ export const conditionInfo: Record<
   'small-leak': {
     label: 'Small Leak',
     description: 'Pinhole or hairline crack producing a narrow-band hiss.',
-    signature: 'Moderate RMS rise, energy increase in the 1.5–3 kHz band.',
+    signature: 'Moderate RMS rise, with a dominant peak near 2.2 kHz in the 1.5–3 kHz band.',
   },
   'major-leak': {
     label: 'Major Leak',
     description: 'Large opening producing strong turbulent flow noise.',
-    signature: 'High RMS, broadband energy spread across 0.8–4 kHz.',
+    signature: 'High RMS, with a dominant peak near 1.4 kHz in the 0.8–2 kHz band.',
   },
 }
 

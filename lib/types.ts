@@ -57,3 +57,24 @@ export interface PipelineAlert extends PipelineEvent {
   condition: LeakCondition
   status: 'open' | 'acknowledged' | 'resolved'
 }
+
+export interface TelemetryPacket {
+  timestamp: string
+  segment: string
+  status: LeakCondition
+  confidence: number
+  rms: number
+  peak: number
+  dominant_freq: number
+  waveform: number[]
+}
+
+export interface TelemetryAlert {
+  id: string
+  timestamp: string
+  severity: Severity
+  segmentId: string
+  message: string
+  condition: LeakCondition
+  status: 'open' | 'resolved'
+}

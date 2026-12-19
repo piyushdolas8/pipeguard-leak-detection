@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
 import { AppShell } from '@/components/layout/app-shell'
+import { TelemetryProvider } from '@/components/telemetry/telemetry-provider'
 import './globals.css'
 
 const plexSans = IBM_Plex_Sans({
@@ -24,8 +25,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#0f1d36',
+  colorScheme: 'dark',
+  themeColor: '#0B0F19',
 }
 
 export default function RootLayout({
@@ -36,7 +37,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plexSans.variable} ${plexMono.variable} bg-background`}>
       <body className="antialiased">
-        <AppShell>{children}</AppShell>
+        <TelemetryProvider>
+          <AppShell>{children}</AppShell>
+        </TelemetryProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

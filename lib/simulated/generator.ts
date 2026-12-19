@@ -14,14 +14,16 @@ interface ConditionProfile {
   hum: number
   /** Frequency range (Hz) where leak turbulence energy is added. */
   leakBand: [number, number] | null
+  /** Dominant leak frequency (Hz). */
+  dominantFrequency: number | null
   leakAmplitude: number
   leakTones: number
 }
 
 export const CONDITION_PROFILES: Record<LeakCondition, ConditionProfile> = {
-  normal: { noise: 0.02, hum: 0.06, leakBand: null, leakAmplitude: 0, leakTones: 0 },
-  'small-leak': { noise: 0.04, hum: 0.06, leakBand: [1200, 2600], leakAmplitude: 0.06, leakTones: 6 },
-  'major-leak': { noise: 0.09, hum: 0.06, leakBand: [800, 4200], leakAmplitude: 0.14, leakTones: 10 },
+  normal: { noise: 0.02, hum: 0.06, leakBand: null, dominantFrequency: null, leakAmplitude: 0, leakTones: 0 },
+  'small-leak': { noise: 0.04, hum: 0.06, leakBand: [1500, 3000], dominantFrequency: 2200, leakAmplitude: 0.12, leakTones: 6 },
+  'major-leak': { noise: 0.09, hum: 0.06, leakBand: [800, 2000], dominantFrequency: 1400, leakAmplitude: 0.24, leakTones: 10 },
 }
 
 /** Small deterministic PRNG so server and client render identical frames. */
@@ -52,12 +54,16 @@ export function generateSimulatedFrame(
   const random = mulberry32(seed * 7919 + condition.length)
 
   const humPhase = random() * Math.PI * 2
-  const tones = Array.from({ length: profile.leakTones }, () => {
+  const tones = Array.from({ length: profile.leakTones }, (_, index) => {
     const [lo, hi] = profile.leakBand ?? [0, 0]
     return {
-      frequency: lo + random() * (hi - lo),
+      frequency: index === 0 && profile.dominantFrequency !== null
+        ? profile.dominantFrequency
+        : lo + random() * (hi - lo),
       phase: random() * Math.PI * 2,
-      amplitude: profile.leakAmplitude * (0.5 + random() * 0.5),
+      amplitude: index === 0
+        ? profile.leakAmplitude
+        : profile.leakAmplitude * (0.1 + random() * 0.2),
     }
   })
 

@@ -5,9 +5,9 @@ import { cn } from '@/lib/utils'
 export type Tone = 'ok' | 'warning' | 'critical' | 'neutral'
 
 const toneClasses: Record<Tone, string> = {
-  ok: 'bg-accent text-accent-foreground',
+  ok: 'bg-success/15 text-success',
   warning: 'bg-warning/15 text-warning',
-  critical: 'bg-destructive/10 text-destructive',
+  critical: 'bg-destructive/15 text-destructive',
   neutral: 'bg-muted text-muted-foreground',
 }
 

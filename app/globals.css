@@ -44,45 +44,41 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/*
-  Palette: white surfaces, light grey sections, dark navy sidebar, one blue accent.
-  Amber and red are used only for leak-condition status.
-*/
 :root {
-  color-scheme: light;
-  --background: #f3f5f8;
-  --foreground: #142033;
-  --card: #ffffff;
-  --card-foreground: #142033;
-  --popover: #ffffff;
-  --popover-foreground: #142033;
-  --primary: #1f5fbf;
-  --primary-foreground: #ffffff;
-  --secondary: #eaeef4;
-  --secondary-foreground: #142033;
-  --muted: #eaeef4;
-  --muted-foreground: #5b6779;
-  --accent: #e6eefa;
-  --accent-foreground: #1f5fbf;
-  --destructive: #c0392b;
-  --warning: #b7791f;
-  --success: #1f5fbf;
-  --border: #dde2ea;
-  --input: #dde2ea;
-  --ring: #1f5fbf;
-  --chart-1: #1f5fbf;
-  --chart-2: #5b6779;
-  --chart-grid: #e6e9ef;
+  color-scheme: dark;
+  --background: #0b0f19;
+  --foreground: #e5e7eb;
+  --card: #111827;
+  --card-foreground: #e5e7eb;
+  --popover: #111827;
+  --popover-foreground: #e5e7eb;
+  --primary: #10b981;
+  --primary-foreground: #052e25;
+  --secondary: #1f2937;
+  --secondary-foreground: #e5e7eb;
+  --muted: #1f2937;
+  --muted-foreground: #9ca3af;
+  --accent: #12352f;
+  --accent-foreground: #10b981;
+  --destructive: #ef4444;
+  --warning: #f59e0b;
+  --success: #10b981;
+  --border: #1f2937;
+  --input: #1f2937;
+  --ring: #10b981;
+  --chart-1: #10b981;
+  --chart-2: #9ca3af;
+  --chart-grid: #1f2937;
   --radius: 0.375rem;
-  --sidebar: #0f1d36;
-  --sidebar-foreground: #dbe3f0;
-  --sidebar-muted: #8a9ab5;
-  --sidebar-primary: #1f5fbf;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1a2b4b;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #22345a;
-  --sidebar-ring: #1f5fbf;
+  --sidebar: #0b0f19;
+  --sidebar-foreground: #e5e7eb;
+  --sidebar-muted: #9ca3af;
+  --sidebar-primary: #064e3b;
+  --sidebar-primary-foreground: #6ee7b7;
+  --sidebar-accent: #111827;
+  --sidebar-accent-foreground: #f3f4f6;
+  --sidebar-border: #1f2937;
+  --sidebar-ring: #10b981;
 }
 
 @layer base {

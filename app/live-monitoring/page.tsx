@@ -10,7 +10,7 @@ export default function LiveMonitoringPage() {
     <>
       <PageHeader
         title="Live Monitoring"
-        description="Streams acoustic frames and tracks RMS energy over time. Frames are generated in the browser until the ESP32-S3 node is connected."
+        description="Streams acoustic frames and tracks RMS energy over time. Incoming ESP32-S3 telemetry is displayed when available; otherwise the browser simulator is used."
       />
       <SimulationNotice>
         The waveform below is produced by a software signal generator, not by the INMP441 microphone.
