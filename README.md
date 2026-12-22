@@ -3,7 +3,7 @@
 # 🛡️ PIPEGUARD
 ### Smart Industrial Pipeline Structural Integrity & Acoustic Leak Detection System
 
-🔗 **[Live Dashboard (Vercel)](https://pipeguard-dashboard-build.vercel.app/)** &nbsp;•&nbsp; 🔌 **ESP32 + INMP441 I2S** &nbsp;•&nbsp; 📊 **16 kHz FFT DSP** &nbsp;•&nbsp; 🖥️ **Next.js + TypeScript** &nbsp;•&nbsp; 🚧 **Prototype In Progress**
+🔗 **[Live Dashboard (Vercel)](https://pipeguard-dashboard-build.vercel.app/)** &nbsp;•&nbsp; 📚 **[DOI: 10.5281/zenodo.25532369](https://doi.org)** &nbsp;•&nbsp; 🔌 **ESP32 + INMP441 I2S** &nbsp;•&nbsp; 📊 **16 kHz FFT DSP** &nbsp;•&nbsp; 🖥️ **Next.js + TypeScript** &nbsp;•&nbsp; 🚧 **Prototype In Progress**
 
 *Non-invasive, real-time acoustic vibration monitoring for early micro-leak detection in industrial pipelines.*
 
