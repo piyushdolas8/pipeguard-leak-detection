@@ -3,7 +3,7 @@
 # 🛡️ PIPEGUARD
 ### Smart Industrial Pipeline Structural Integrity & Acoustic Leak Detection System
 
-[![Live Demo](https://shields.io)](pipeguard-dashboard-build.vercel.app)
+[![Live Demo](https://shields.io)](https://pipeguard-dashboard-build.vercel.ap)
 ![Hardware](https://shields.io)
 ![Edge AI](https://shields.io)
 ![Frontend](https://shields.io)
