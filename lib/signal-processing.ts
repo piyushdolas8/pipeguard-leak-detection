@@ -38,24 +38,92 @@ export function toWaveformPoints(samples: number[], sampleRate = SAMPLE_RATE): W
   }))
 }
 
+function fft(real: Float64Array, imaginary: Float64Array) {
+  const n = real.length
+
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1
+    while ((j & bit) !== 0) {
+      j ^= bit
+      bit >>= 1
+    }
+    j ^= bit
+
+    if (i < j) {
+      const realValue = real[i]
+      const imaginaryValue = imaginary[i]
+      real[i] = real[j]
+      imaginary[i] = imaginary[j]
+      real[j] = realValue
+      imaginary[j] = imaginaryValue
+    }
+  }
+
+  for (let size = 2; size <= n; size *= 2) {
+    const halfSize = size / 2
+    const angle = (-2 * Math.PI) / size
+    const stepReal = Math.cos(angle)
+    const stepImaginary = Math.sin(angle)
+
+    for (let start = 0; start < n; start += size) {
+      let factorReal = 1
+      let factorImaginary = 0
+
+      for (let offset = 0; offset < halfSize; offset++) {
+        const even = start + offset
+        const odd = even + halfSize
+        const productReal = factorReal * real[odd] - factorImaginary * imaginary[odd]
+        const productImaginary = factorReal * imaginary[odd] + factorImaginary * real[odd]
+
+        real[odd] = real[even] - productReal
+        imaginary[odd] = imaginary[even] - productImaginary
+        real[even] += productReal
+        imaginary[even] += productImaginary
+
+        const nextFactorReal = factorReal * stepReal - factorImaginary * stepImaginary
+        factorImaginary = factorReal * stepImaginary + factorImaginary * stepReal
+        factorReal = nextFactorReal
+      }
+    }
+  }
+}
+
 /**
- * Single-sided magnitude spectrum using a Hann-windowed DFT.
- * A plain DFT is used for readability; replace with an FFT for large frames.
+ * Single-sided magnitude spectrum using a Hann window and an FFT for frame sizes
+ * that are powers of two. Other lengths retain the direct DFT path.
  */
 export function magnitudeSpectrum(samples: number[], sampleRate = SAMPLE_RATE): SpectrumPoint[] {
   const n = samples.length
   const half = Math.floor(n / 2)
   const windowed = samples.map((x, i) => x * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (n - 1))))
   const points: SpectrumPoint[] = []
+  const isPowerOfTwo = n > 0 && (n & (n - 1)) === 0
+  let real: Float64Array | undefined
+  let imaginary: Float64Array | undefined
+
+  if (isPowerOfTwo) {
+    real = Float64Array.from(windowed)
+    imaginary = new Float64Array(n)
+    fft(real, imaginary)
+  }
 
   for (let k = 1; k < half; k++) {
-    let re = 0
-    let im = 0
-    for (let i = 0; i < n; i++) {
-      const angle = (2 * Math.PI * k * i) / n
-      re += windowed[i] * Math.cos(angle)
-      im -= windowed[i] * Math.sin(angle)
+    let re: number
+    let im: number
+
+    if (real && imaginary) {
+      re = real[k]
+      im = imaginary[k]
+    } else {
+      re = 0
+      im = 0
+      for (let i = 0; i < n; i++) {
+        const angle = (2 * Math.PI * k * i) / n
+        re += windowed[i] * Math.cos(angle)
+        im -= windowed[i] * Math.sin(angle)
+      }
     }
+
     const magnitude = (4 * Math.sqrt(re * re + im * im)) / n
     points.push({
       frequency: Math.round((k * sampleRate) / n),

@@ -25,7 +25,9 @@ export default function DashboardPage() {
     () => latest?.waveform ?? generateSimulatedFrame('normal', 42),
     [latest],
   )
+  const waveform = useMemo(() => toWaveformPoints(samples), [samples])
   const analysis = useMemo(() => analyzeFrame(samples), [samples])
+
   const currentCondition = latest?.status
 
   const worstCondition = pipelineSegments.reduce<LeakCondition>(
@@ -102,11 +104,11 @@ export default function DashboardPage() {
           title="Acoustic Waveform"
           description={latest ? `16 kHz sampling · ${samples.length} telemetry samples` : '16 kHz sampling, 32 ms frame'}
         >
-          <WaveformChart data={toWaveformPoints(samples)} />
+          <WaveformChart data={waveform} />
         </Panel>
         <Panel
           title="Frequency Spectrum"
-          description={`Hann-windowed DFT · dominant ${latest?.dominant_freq ?? analysis.dominantFrequency} Hz`}
+          description={`Hann-windowed FFT · dominant ${latest?.dominant_freq ?? analysis.dominantFrequency} Hz`}
         >
           <SpectrumChart data={analysis.spectrum} />
         </Panel>

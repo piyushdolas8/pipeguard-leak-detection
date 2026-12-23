@@ -102,20 +102,18 @@ void loop() {
   FFT.complexToMagnitude();
   double dominantFreq = FFT.majorPeak();
 
-  // 3. 3-Class Acoustic Leak Classifier
+  // 3. Calibrated 3-Class Acoustic Leak Classifier
   String status = "Normal";
   float confidence = 0.95;
 
-  if (rms > 0.18 && dominantFreq >= 800 && dominantFreq <= 2000) {
+  if (rms > 0.016) {
     status = "Major Leak";
     confidence = 0.92;
-  } else if (rms > 0.06 && dominantFreq > 1500 && dominantFreq <= 3500) {
+  } else if (rms > 0.0075) {
     status = "Small Leak";
-    confidence = 0.86;
-  } else if (rms > 0.25) {
-    status = "Major Leak";
-    confidence = 0.88;
+    confidence = 0.87;
   }
+
 
   Serial.printf("Class: %s | RMS: %.4f | Peak: %.4f | Freq: %.1f Hz\n",
                 status.c_str(), rms, peak, dominantFreq);

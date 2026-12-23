@@ -29,12 +29,13 @@ function isWaveform(value: unknown): value is number[] {
 function parsePacket(value: unknown): TelemetryPacket | null {
   if (!isRecord(value)) return null
 
-  const status = parseStatus(value.status)
-  const { timestamp, segment, confidence, rms, peak, dominant_freq: dominantFreq, waveform } = value
+ const status = parseStatus(value.status)
+  const timestamp =
+    typeof value.timestamp === 'string' && value.timestamp.trim() && Number.isFinite(Date.parse(value.timestamp))
+      ? value.timestamp
+      : new Date().toISOString()
+  const { segment, confidence, rms, peak, dominant_freq: dominantFreq, waveform } = value
   if (
-    typeof timestamp !== 'string' ||
-    !timestamp.trim() ||
-    !Number.isFinite(Date.parse(timestamp)) ||
     typeof segment !== 'string' ||
     !segment.trim() ||
     segment.length > 80 ||
